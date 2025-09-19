@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profª Rita de Kassia – Landing</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --purple:#7B2CF6;
+    --ink:#1B0F2A;
+    --muted:#666;
+    --bg:#fff;
+    --dark:#0E0E12;
+    --maxw:980px;
+    --radius:22px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+
+  /* ---------- HERO ---------- */
+  .container{max-width:880px;margin:0 auto;padding:24px 20px 8px;text-align:center}
+  .logo img{height:150px;width:auto;margin-bottom:20px}
+  h1{font-size:clamp(24px,5vw,36px);color:var(--purple);font-weight:800;margin-bottom:12px}
+  .subtitle{font-size:clamp(14px,2vw,18px);color:var(--muted);margin-bottom:24px}
+  .arrow{font-size:28px;color:var(--purple);margin-bottom:28px;animation:bounce 1.6s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  .product img{width:100%;max-width:640px;border-radius:16px;margin-bottom:28px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .btn{display:inline-block;padding:16px 28px;border-radius:40px;font-weight:800;text-transform:uppercase;font-size:16px;background:var(--purple);color:#fff;text-decoration:none;transition:all .25s ease;box-shadow:0 6px 16px rgba(123,44,246,.35);margin-bottom:28px}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(123,44,246,.55);filter:drop-shadow(0 0 8px rgba(123,44,246,.6))}
+  .phrase{font-size:clamp(16px,3vw,20px);font-weight:700;color:var(--purple);margin-bottom:40px}
+
+  /* ---------- BENEFITS ---------- */
+  .benefits-wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px 56px}
+  .benefits{background:#EDEDED;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,.06);padding:clamp(16px,3vw,26px)}
+  .benefits__grid{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:860px){.benefits__grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+  .benefit{display:grid;place-items:center;text-align:center;padding:10px 12px}
+  .benefit svg{width:44px;height:44px;margin-bottom:10px;color:var(--purple)}
+  .benefit h3{font-size:clamp(18px,2.3vw,24px);color:var(--purple);margin:6px 0 6px;font-weight:800}
+  .benefit p{font-size:clamp(13px,1.4vw,16px);color:#2A1E3D;opacity:.9}
+  .cta-wide{display:block;width:100%;max-width:560px;margin:18px auto 0;text-align:center;padding:18px 28px;border-radius:40px;background:var(--purple);color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.3px;box-shadow:0 8px 22px rgba(123,44,246,.35);transition:.25s ease}
+  .cta-wide:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(123,44,246,.55);filter:drop-shadow(0 0 10px rgba(123,44,246,.55))}
+
+  /* ---------- PASSOS (fundo escuro) ---------- */
+  .steps-wrap{
+    width:100%;               /* ocupa 100% da largura da tela */
+    background:var(--dark);   /* fundo escuro em toda a faixa */
+    padding:60px 20px;
+  }
+  .steps-grid{
+    max-width:var(--maxw);    /* conteúdo continua limitado */
+    margin:0 auto;
+    display:grid;grid-template-columns:1fr;gap:28px
+  }
+  @media(min-width:900px){.steps-grid{grid-template-columns:1fr 1fr;gap:36px}}
+  .col{display:flex;flex-direction:column;gap:28px}
+  .step{display:flex;align-items:center;gap:18px}
+  .bubble{width:72px;height:72px;border-radius:999px;background:var(--purple);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px;box-shadow:0 8px 20px rgba(123,44,246,.28)}
+  .step p{margin:0;font-size:clamp(16px,1.8vw,22px);line-height:1.25;color:#fff}
+  .cta-bottom{display:block;width:100%;max-width:720px;margin:40px auto 0;text-align:center;padding:20px 28px;border-radius:50px;background:var(--purple);color:#fff;text-decoration:none;font-weight:900;text-transform:uppercase;letter-spacing:.4px;box-shadow:0 10px 26px rgba(123,44,246,.35);transition:.25s ease;border:2px solid rgba(0,0,0,.25)}
+  .cta-bottom:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(123,44,246,.55);filter:drop-shadow(0 0 10px rgba(123,44,246,.55))}
+
+  /* ---------- TESTEMUNHOS (carrossel) ---------- */
+  .t-wrap{max-width:1200px;margin:0 auto;padding:56px 16px 72px}
+  .t-title{font-size:clamp(20px,3.4vw,32px);font-weight:800;color:var(--purple);text-align:center;margin-bottom:24px}
+  .carousel{position:relative}
+  .track{
+    display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:0 56px; /* espaço para setas */
+  }
+  .track::-webkit-scrollbar{height:0}
+  .card{
+    flex:0 0 28%; /* ~3 por vez no desktop */
+    max-width:360px;
+    background:#fff;border:1px solid rgba(0,0,0,.35);
+    border-radius:26px;height:520px; /* formato vertical */
+    scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  @media(max-width:1000px){.card{flex-basis:40%}}
+  @media(max-width:720px){.track{padding:0 18px}.card{flex-basis:75%;height:500px}}
+
+  .card video,.card img{width:100%;height:100%;object-fit:cover}
+  .badge-play{
+    position:absolute;inset:auto auto 12px 12px;background:rgba(0,0,0,.55);
+    color:#fff;border-radius:999px;padding:8px 12px;font-size:12px;display:flex;align-items:center;gap:6px
+  }
+  .nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:38px;
+    height:38px;
+    border-radius:999px;
+    background:transparent;
+    border:0;
+    color:var(--purple);
+    font-size:28px;
+    font-weight:900;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    user-select:none;
+    z-index:2; /* <-- adicionado */
+}
+
+
+
+/* ====== WHATSAPP CONTATO ====== */
+.whatsapp-wrap{
+  width:100%;
+  background:var(--dark);
+  padding:72px 20px;
+  color:#fff;
+  text-align:center;
+}
+.whatsapp{
+  max-width:var(--maxw);
+  margin:0 auto;
+}
+.whatsapp-title{
+  font-size:clamp(20px,3.4vw,28px);
+  font-weight:700;
+  margin-bottom:28px;
+  line-height:1.4;
+}
+.whatsapp-title span{
+  color:#ccc;
+  font-weight:400;
+}
+.whatsapp-btn{
+  display:inline-block;
+  background:#25D366; /* cor oficial do WhatsApp */
+  color:#fff;
+  font-weight:800;
+  text-transform:uppercase;
+  padding:18px 32px;
+  border-radius:50px;
+  text-decoration:none;
+  font-size:16px;
+  transition:.25s ease;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+.whatsapp-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(0,0,0,.55);
+  filter:drop-shadow(0 0 10px rgba(37,211,102,.6));
+}
+
+
+/* ====== GARANTIA 7 DIAS ====== */
+.guarantee-wrap{
+  width:100%;
+  background:#8800FF;   /* faixa roxa */
+  padding:64px 20px;
+  color:#fff;
+}
+.guarantee{
+  max-width:var(--maxw);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  align-items:center;
+  text-align:center;
+}
+@media(min-width:900px){
+  .guarantee{
+    grid-template-columns:140px 1fr;
+    text-align:left;
+  }
+}
+.g-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+}
+.g-text h2{
+  font-size:clamp(22px,3.4vw,34px);
+  font-weight:800;
+  margin-bottom:12px;
+}
+.g-text p{
+  font-size:clamp(14px,1.6vw,16px);
+  line-height:1.6;
+  margin:8px 0;
+  opacity:.95;
+}
+.g-cta{
+  display:inline-block;
+  margin-top:22px;
+  background:#fff;
+  color:#8800FF;
+  font-weight:800;
+  text-transform:uppercase;
+  padding:16px 28px;
+  border-radius:40px;
+  text-decoration:none;
+  transition:.25s ease;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.g-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(0,0,0,.4);
+}
+
+
+
+
+/* ====== OFERTA ====== */
+.offer-wrap{
+  width:100%;
+  background:#fff; /* fundo branco */
+  padding:64px 20px;
+}
+.offer{
+  max-width:var(--maxw);
+  margin:0 auto;
+  text-align:center;
+}
+.offer-title{
+  font-size:clamp(22px,3.6vw,34px);
+  font-weight:800;
+  color:var(--purple);
+  margin-bottom:24px;
+}
+.offer-list{
+  list-style:none;
+  padding:0;
+  margin:0 auto 32px;
+  text-align:center;
+  display:inline-block;
+}
+.offer-list li{
+  font-size:16px;
+  margin:10px 0;
+  line-height:1.6;
+  position:relative;
+  padding-left:32px;
+}
+.offer-list li::before{
+  position:absolute;
+  left:0;
+  font-weight:700;
+}
+.offer-list li.check::before{
+  content:"✔";
+  color:var(--purple);
+}
+.offer-list li.bonus::before{
+  content:"🎁";
+}
+.offer-prices{
+  margin:20px 0;
+}
+.offer-prices .old{
+  font-size:16px;
+  color:#666;
+}
+.offer-prices .new{
+  font-size:20px;
+  font-weight:800;
+  color:#d10000;
+  margin-top:6px;
+}
+.offer-cta{
+  display:inline-block;
+  margin-top:18px;
+  background:var(--purple);
+  color:#fff;
+  font-weight:800;
+  text-transform:uppercase;
+  padding:18px 32px;
+  border-radius:40px;
+  text-decoration:none;
+  transition:.25s ease;
+  box-shadow:0 8px 20px rgba(123,44,246,.35);
+}
+.offer-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(123,44,246,.5);
+  filter:drop-shadow(0 0 10px rgba(123,44,246,.45));
+}
+
+
+
+/* ====== FAQ ====== */
+.faq-wrap{
+  width:100%;
+  background:#fff;
+  padding:64px 20px;
+}
+.faq{
+  max-width:var(--maxw);
+  margin:0 auto;
+  text-align:center;
+}
+.faq-title{
+  font-size:clamp(22px,3.6vw,34px);
+  font-weight:800;
+  color:var(--purple);
+  margin-bottom:32px;
+}
+.faq-list{
+  text-align:left;
+  margin:0 auto 40px;
+  max-width:720px;
+}
+.faq-item{
+  border:1px solid rgba(0,0,0,.12);
+  border-radius:12px;
+  margin-bottom:14px;
+  overflow:hidden;
+  background:#fafafa;
+}
+.faq-item summary{
+  cursor:pointer;
+  padding:16px 18px;
+  font-weight:600;
+  color:var(--ink);
+  font-size:16px;
+  list-style:none;
+  position:relative;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";
+  position:absolute;
+  right:18px;
+  font-size:20px;
+  color:var(--purple);
+  transition:.2s;
+}
+.faq-item[open] summary::after{
+  content:"–";
+}
+.faq-item p{
+  padding:0 18px 16px;
+  font-size:15px;
+  color:#333;
+  line-height:1.6;
+}
+.faq-cta{
+  display:inline-block;
+  background:var(--purple);
+  color:#fff;
+  font-weight:800;
+  text-transform:uppercase;
+  padding:18px 32px;
+  border-radius:40px;
+  text-decoration:none;
+  transition:.25s ease;
+  box-shadow:0 8px 20px rgba(123,44,246,.35);
+}
+.faq-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(123,44,246,.5);
+  filter:drop-shadow(0 0 10px rgba(123,44,246,.45));
+}
+
+
+
+/* ====== SOBRE A PROFESSORA ====== */
+.about-wrap{
+  width:100%;
+  background:var(--dark);          /* faixa escura em 100% */
+  padding:56px 20px;
+}
+.about{
+  max-width:var(--maxw);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:24px;
+  align-items:center;
+}
+@media(min-width:960px){
+  .about{
+    grid-template-columns:minmax(280px,420px) 1fr; /* foto vertical + texto */
+    gap:36px;
+  }
+}
+.about__media img{
+  width:100%;
+  aspect-ratio:3/4;               /* vertical em pé */
+  object-fit:cover;
+  border-radius:18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);
+}
+.about__title{
+  color:#fff;
+  font-size:clamp(22px,3.6vw,34px);
+  font-weight:800;
+  letter-spacing:.3px;
+  margin-bottom:10px;
+}
+.about__content p{
+  color:#fff;
+  opacity:.92;
+  font-size:clamp(14px,1.8vw,16px);
+  line-height:1.6;
+  margin:10px 0;
+}
+.about__content .accent{
+  color:var(--purple);
+  font-weight:800;
+}
+
+
+
+/* ====== CURRÍCULO / MÓDULOS ====== */
+.curriculum-wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px 56px}
+.curriculum-title{
+  font-size:clamp(20px,3.4vw,32px);
+  font-weight:800;color:var(--purple);
+  text-align:left;margin:8px 0 16px;
+}
+
+/* Bloco do módulo */
+.module{
+  border:1px solid rgba(0,0,0,.12);
+  border-radius:16px;
+  background:#fff;
+  margin-bottom:12px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+
+/* Cabeçalho */
+.module__header{
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px; padding:16px 18px; cursor:pointer; user-select:none;
+  font-weight:700; color:#2A1E3D; background:#FAFAFA;
+}
+.module__header::-webkit-details-marker{display:none}
+.m-left{display:flex;align-items:center;gap:10px}
+.m-title{font-size:clamp(16px,2.2vw,18px)}
+.m-meta{font-size:13px;color:var(--muted);font-weight:600}
+.chev{transition:transform .2s ease; color:var(--purple); font-weight:900}
+
+/* Corpo */
+.module[open] .chev{transform:rotate(90deg)}
+.module__body{padding:0 0 8px;background:#fff}
+
+/* Lista de aulas */
+.lessons{list-style:none;margin:0;padding:0}
+.lesson{
+  display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:12px;padding:12px 18px;
+  border-top:1px solid rgba(0,0,0,.08);
+}
+.lesson:hover{background:rgba(123,44,246,.06)}
+.l-ico{width:24px;text-align:center;opacity:.9}
+.l-name{font-size:14px}
+.l-right{display:flex;align-items:center;gap:12px}
+.preview{
+  font-size:12px;padding:4px 10px;border-radius:999px;text-decoration:none;
+  color:#fff;background:var(--purple);box-shadow:0 4px 10px rgba(123,44,246,.3)
+}
+.time{font-size:12px;color:var(--muted);font-weight:600}
+
+
+
+
+
+
+  .nav:hover{filter:drop-shadow(0 0 8px rgba(123,44,246,.45))}
+  .prev{left:6px}
+  .next{right:6px}
+
+  .dots{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .dot{width:12px;height:12px;border-radius:999px;background:#2b1747;opacity:.7}
+  .dot.is-active{background:var(--purple);opacity:1}
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox[hidden]{display:none}
+  .lightbox{
+    position:fixed;inset:0;background:rgba(0,0,0,.75);
+    display:grid;place-items:center;z-index:1000;padding:16px
+  }
+  .lb-content{position:relative;width:min(900px,96vw)}
+  .lb-video{width:100%;height:auto;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);background:#000}
+  .lb-close{
+    position:absolute;top:-44px;right:0;background:#fff;border:0;border-radius:999px;
+    width:40px;height:40px;font-size:22px;font-weight:800;cursor:pointer
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="container">
+    <div class="logo"><img src="logo.png" alt="Professora Rita de Kassia"></div>
+    <h1>Gabarite as questões de Português<br>em Concursos Públicos</h1>
+    <p class="subtitle">O método comprovado para dominar gramática e interpretação sem perder tempo com teoria inútil</p>
+    <div class="arrow">⌄</div>
+    <div class="product"><img src="a01.png" alt="Curso de Português – Profª Rita de Kassia"></div>
+    <a href="#comprar" class="btn">Quero começar agora!</a>
+    <p class="phrase">Não é DOM, é Método!</p>
+  </div>
+
+  <!-- BENEFÍCIOS -->
+  <section class="benefits-wrap">
+    <div class="benefits">
+      <div class="benefits__grid">
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <h3>Acesso imediato</h3><p>Comece a estudar hoje mesmo</p>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <h3>Garantia de 7 dias</h3><p>Risco Zero para você</p>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <h3>Acesso vitalício</h3><p>Estude no seu ritmo, sem pressa.</p>
+        </div>
+      </div>
+    </div>
+    <a href="#comprar" class="cta-wide">Quero garantir agora!</a>
+  </section>
+
+  <!-- PASSOS (fundo escuro) -->
+  <section class="steps-wrap">
+    <div class="steps-grid">
+      <div class="col">
+        <div class="step"><div class="bubble">01</div><p>Entenda a lógica<br>por trás das questões</p></div>
+        <div class="step"><div class="bubble">02</div><p>Aprenda técnicas de<br>leitura estratégica</p></div>
+        <div class="step"><div class="bubble">03</div><p>Resolva questões<br>reais de concursos</p></div>
+      </div>
+      <div class="col">
+        <div class="step"><div class="bubble">04</div><p>Domine gramática sem<br>decorar regras</p></div>
+        <div class="step"><div class="bubble">05</div><p>Gabarite e<br>conquiste sua vaga</p></div>
+      </div>
+    </div>
+    <a href="#comprar" class="cta-bottom">Quero aplicar o método agora!</a>
+  </section>
+
+  <!-- TESTEMUNHOS -->
+  <section class="t-wrap">
+    <h2 class="t-title">O que nossos alunos estão dizendo:</h2>
+
+    <div class="carousel" id="carousel">
+      <button class="nav prev" aria-label="Anterior">‹</button>
+
+      <div class="track" id="track" tabindex="0">
+        <!-- 3 VÍDEOS (vertical) -->
+        <div class="card video" data-video="dp/v1.mp4"> <!-- TODO: caminho real -->
+          <video muted playsinline preload="metadata" poster="dp/t1.jpg"></video> <!-- TODO -->
+          <span class="badge-play">▶ Reproduzir</span>
+        </div>
+        <div class="card video" data-video="dp/v2.mp4">
+          <video muted playsinline preload="metadata" poster="dp/t2.jpg"></video>
+          <span class="badge-play">▶ Reproduzir</span>
+        </div>
+        <div class="card video" data-video="dp/v3.mp4">
+          <video muted playsinline preload="metadata" poster="dp/t3.jpg"></video>
+          <span class="badge-play">▶ Reproduzir</span>
+        </div>
+
+        <!-- 5 PRINTS (imagens verticais) -->
+        <div class="card"><img src="dp/1.webp" alt="Depoimento de aluno 1"></div> <!-- TODO -->
+        <div class="card"><img src="dp/2.webp" alt="Depoimento de aluno 2"></div>
+        <div class="card"><img src="dp/3.webp" alt="Depoimento de aluno 3"></div>
+        <div class="card"><img src="dp/4.webp" alt="Depoimento de aluno 4"></div>
+        <div class="card"><img src="dp/5.webp" alt="Depoimento de aluno 5"></div>
+      </div>
+
+      <button class="nav next" aria-label="Próximo">›</button>
+    </div>
+
+    <div class="dots" id="dots" aria-label="Paginação do carrossel"></div>
+  </section>
+
+  <!-- LIGHTBOX DE VÍDEO -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lb-content">
+      <button class="lb-close" id="lbClose" aria-label="Fechar">×</button>
+      <video class="lb-video" id="lbVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <section id="comprar"></section>
+
+
+
+<!-- CURRÍCULO / MÓDULOS (estilo Udemy) -->
+<section class="curriculum-wrap" id="curriculo">
+  <h2 class="curriculum-title">Conteúdo do curso</h2>
+
+  <!-- Módulo -->
+  <details class="module" open>
+    <summary class="module__header">
+      <div class="m-left">
+        <span class="chev" aria-hidden>▸</span>
+        <span class="m-title">Introdução</span>
+      </div>
+      <div class="m-meta">4 aulas • 19min</div>
+    </summary>
+    <div class="module__body">
+      <ul class="lessons">
+        <li class="lesson">
+          <span class="l-ico" aria-hidden>🎬</span>
+          <span class="l-name">Boas-vindas e overview do método</span>
+          <span class="l-right">
+            <a href="#" class="preview">Preview</a>
+            <span class="time">01:53</span>
+          </span>
+        </li>
+        <li class="lesson">
+          <span class="l-ico" aria-hidden>🎬</span>
+          <span class="l-name">Como estudar sem decorar regras</span>
+          <span class="l-right">
+            <a href="#" class="preview">Preview</a>
+            <span class="time">02:14</span>
+          </span>
+        </li>
+        <li class="lesson">
+          <span class="l-ico" aria-hidden>📄</span>
+          <span class="l-name">Materiais e cronograma sugerido</span>
+          <span class="l-right"><span class="time">09:02</span></span>
+        </li>
+        <li class="lesson">
+          <span class="l-ico" aria-hidden>⚙️</span>
+          <span class="l-name">Instalação do perfil de estudos</span>
+          <span class="l-right"><span class="time">05:51</span></span>
+        </li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- Módulo -->
+  <details class="module">
+    <summary class="module__header">
+      <div class="m-left">
+        <span class="chev" aria-hidden>▸</span>
+        <span class="m-title">Módulo 1 • Fundamentos de Interpretação</span>
+      </div>
+      <div class="m-meta">4 aulas • 45min</div>
+    </summary>
+    <div class="module__body">
+      <ul class="lessons">
+        <li class="lesson">
+          <span class="l-ico" aria-hidden>🎬</span>
+          <span class="l-name">Leitura estratégica: o que a banca quer?</span>
+          <span class="l-right"><span class="time">11:20</span></span>
+        </li>
+        <li class="lesson">
+          <span class="l-ico" aria-hidden>🎬</span>
+          <span class="l-name">Tipos de questão e pegadinhas clássicas</span>
+          <span class="l-right"><span class="time">08:44</span></span>
+        </li>
+        <li class="lesson">
+          <span class="l-ico" aria-hidden>📝</span>
+          <span class="l-name">Prática guiada com textos curtos</span>
+          <span class="l-right"><span class="time">13:05</span></span>
+        </li>
+        <li class="lesson">
+          <span class="l-ico" aria-hidden>📄</span>
+          <span class="l-name">Checklist de interpretação</span>
+          <span class="l-right"><span class="time">12:11</span></span>
+        </li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- DEMAIS MÓDULOS (exemplos fictícios) -->
+  <details class="module">
+    <summary class="module__header">
+      <div class="m-left"><span class="chev" aria-hidden>▸</span><span class="m-title">Módulo 2 • Gramática sem decorar</span></div>
+      <div class="m-meta">4 aulas • 29min</div>
+    </summary>
+    <div class="module__body"><ul class="lessons">
+      <li class="lesson"><span class="l-ico">🎬</span><span class="l-name">Concordância descomplicada</span><span class="l-right"><span class="time">07:32</span></span></li>
+      <li class="lesson"><span class="l-ico">🎬</span><span class="l-name">Regência que cai em prova</span><span class="l-right"><span class="time">06:41</span></span></li>
+      <li class="lesson"><span class="l-ico">📝</span><span class="l-name">Oficina: erros mais cobrados</span><span class="l-right"><span class="time">09:10</span></span></li>
+      <li class="lesson"><span class="l-ico">📄</span><span class="l-name">Mapa mental de revisão</span><span class="l-right"><span class="time">05:02</span></span></li>
+    </ul></div>
+  </details>
+
+  <details class="module">
+    <summary class="module__header">
+      <div class="m-left"><span class="chev" aria-hidden>▸</span><span class="m-title">Módulo 3 • Questões comentadas</span></div>
+      <div class="m-meta">4 aulas • 31min</div>
+    </summary>
+    <div class="module__body"><ul class="lessons">
+      <li class="lesson"><span class="l-ico">📝</span><span class="l-name">Banca FCC</span><span class="l-right"><span class="time">07:40</span></span></li>
+      <li class="lesson"><span class="l-ico">📝</span><span class="l-name">Banca FGV</span><span class="l-right"><span class="time">09:21</span></span></li>
+      <li class="lesson"><span class="l-ico">📝</span><span class="l-name">Banca CESPE/CEBRASPE</span><span class="l-right"><span class="time">08:36</span></span></li>
+      <li class="lesson"><span class="l-ico">📄</span><span class="l-name">Caderno extra de questões</span><span class="l-right"><span class="time">05:23</span></span></li>
+    </ul></div>
+  </details>
+
+  <details class="module">
+    <summary class="module__header">
+      <div class="m-left"><span class="chev" aria-hidden>▸</span><span class="m-title">Conteúdo extra e encerramento</span></div>
+      <div class="m-meta">3 aulas • 12min</div>
+    </summary>
+    <div class="module__body"><ul class="lessons">
+      <li class="lesson"><span class="l-ico">📎</span><span class="l-name">Templates de revisão</span><span class="l-right"><span class="time">03:10</span></span></li>
+      <li class="lesson"><span class="l-ico">🎯</span><span class="l-name">Plano de estudos final</span><span class="l-right"><span class="time">05:06</span></span></li>
+      <li class="lesson"><span class="l-ico">✅</span><span class="l-name">Próximos passos</span><span class="l-right"><span class="time">03:44</span></span></li>
+    </ul></div>
+  </details>
+</section>
+
+
+
+
+<!-- SOBRE A PROFESSORA (fundo escuro) -->
+<section class="about-wrap" id="sobre">
+  <div class="about">
+    <div class="about__media">
+      <!-- Substitua o src pela sua imagem vertical -->
+      <img src="img.jpg" alt="Profª Rita de Kassia" loading="lazy">
+    </div>
+
+    <div class="about__content">
+      <h2 class="about__title">Professora da Academia de Português</h2>
+      <p>
+        A <span class="accent">Profª Rita de Kassia</span> é especialista em Língua Portuguesa para concursos.
+        Ao longo de anos de sala de aula, desenvolveu um método direto ao ponto, focado em
+        <strong>interpretação estratégica</strong> e <strong>gramática aplicada</strong> às bancas mais cobradas.
+      </p>
+      <p>
+        Sua abordagem elimina a decoreba: cada conceito é ensinado com exemplos reais de prova e
+        exercícios comentados passo a passo, para você **ganhar segurança** e **acertar mais questões**.
+      </p>
+      <p>
+        A missão da professora é simples: <em>transformar estudo em aprovação</em>, ajudando você a entender
+        a lógica por trás das questões e a dominar o conteúdo que realmente cai.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- GARANTIA 7 DIAS (fundo roxo) -->
+<section class="guarantee-wrap">
+  <div class="guarantee">
+    <div class="g-icon">
+      <!-- Ícone simples de escudo -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22l6 6L36 10"/>
+        <path d="M22 2l20 8v6c0 12-8 22-20 26C10 38 2 28 2 16V10l20-8z"/>
+      </svg>
+    </div>
+    <div class="g-text">
+      <h2>Garantia de 7 dias</h2>
+      <p>
+        Teste o curso com total tranquilidade: se em até <strong>7 dias</strong> você sentir que não é
+        para você, basta solicitar o reembolso. É <em>risco zero</em> para o aluno!
+      </p>
+      <p>
+        Essa garantia existe porque acreditamos na qualidade do método — você só fica se realmente
+        sentir que está avançando nos estudos.
+      </p>
+      <a href="#comprar" class="g-cta">QUERO EXPERIMENTAR SEM RISCO</a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- LISTA DE ENTREGAS + BÔNUS -->
+<section class="offer-wrap" id="oferta">
+  <div class="offer">
+    <h2 class="offer-title">Tudo o que você vai receber:</h2>
+
+    <ul class="offer-list">
+      <li class="check">Acesso imediato e vitalício ao curso completo</li>
+      <li class="check">Aulas gravadas com exemplos de questões de concurso</li>
+      <li class="check">Exercícios práticos comentados passo a passo</li>
+      <li class="check">Suporte e comunidade exclusiva de alunos</li>
+      <li class="bonus">Bônus: E-book de revisão rápida de Português</li>
+      <li class="bonus">Bônus: Checklist de interpretação estratégica</li>
+    </ul>
+
+    <div class="offer-prices">
+      <p class="old">Preço cheio: <s>R$397</s></p>
+      <p class="new">Oferta especial: <strong>12x de R$41,06</strong></p>
+    </div>
+
+    <a href="#comprar" class="offer-cta">Quero garantir meu acesso vitalício agora</a>
+  </div>
+</section>
+
+
+
+
+<!-- FAQ -->
+<section class="faq-wrap" id="faq">
+  <div class="faq">
+    <h2 class="faq-title">Perguntas Frequentes</h2>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Não tenho muito tempo para estudar. O curso vai servir para mim?</summary>
+        <p>Sim! O método é direto ao ponto. Você pode estudar em blocos curtos de tempo, sem precisar passar horas por dia em teoria desnecessária.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>O curso é difícil? Preciso ter base em gramática?</summary>
+        <p>Não. O curso foi criado para ser simples e prático, mesmo para quem não tem base forte em gramática. O foco é aprender pela prática com questões.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Esse curso serve para qualquer banca?</summary>
+        <p>Sim. As técnicas de interpretação e gramática aplicadas valem para as principais bancas (CESPE, FGV, FCC, etc.). Você verá exemplos reais de cada uma.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Por quanto tempo vou ter acesso?</summary>
+        <p>O acesso é vitalício. Você pode rever as aulas sempre que quiser, sem pressa.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Como funciona o suporte?</summary>
+        <p>Você terá acesso à comunidade de alunos e poderá enviar dúvidas que serão respondidas pela equipe de suporte.</p>
+      </details>
+    </div>
+
+    <a href="#comprar" class="faq-cta">Sim, quero dominar Português para concursos</a>
+  </div>
+</section>
+
+<!-- CONTATO WHATSAPP -->
+<section class="whatsapp-wrap">
+  <div class="whatsapp">
+    <h2 class="whatsapp-title">
+      Ainda tem dúvidas? <br>
+      <span>Fale direto comigo no WhatsApp e receba sua resposta na hora.</span>
+    </h2>
+    <a href="https://wa.me/5511999999999" target="_blank" class="whatsapp-btn">
+      💬 Falar no WhatsApp
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<script>
+/* Opcional: fecha outros módulos ao abrir um (comportamento “acordeão”). 
+   Remova este bloco se quiser permitir vários abertos ao mesmo tempo. */
+document.querySelectorAll('.curriculum-wrap .module').forEach(dtl=>{
+  dtl.addEventListener('toggle',()=>{
+    if(dtl.open){
+      document.querySelectorAll('.curriculum-wrap .module[open]').forEach(o=>{
+        if(o!==dtl) o.removeAttribute('open');
+      });
+    }
+  });
+});
+</script>
+
+
+<script>
+(function(){
+  const track = document.getElementById('track');
+  const dotsEl = document.getElementById('dots');
+  const prev = document.querySelector('.nav.prev');
+  const next = document.querySelector('.nav.next');
+  const cards = [...track.children];
+  const itemsCount = cards.length;
+
+  // criar dots
+  for(let i=0;i<itemsCount;i++){
+    const d=document.createElement('button');
+    d.className='dot'+(i===0?' is-active':'');
+    d.setAttribute('aria-label','Ir para item '+(i+1));
+    d.addEventListener('click',()=>scrollToIndex(i));
+    dotsEl.appendChild(d);
+  }
+  const dots=[...dotsEl.children];
+
+  function cardWidth(){ return cards[0].getBoundingClientRect().width + 18; } // 18 = gap
+  function currentIndex(){ return Math.round(track.scrollLeft / cardWidth()); }
+  function updateDots(){
+    const idx=currentIndex();
+    dots.forEach((d,i)=>d.classList.toggle('is-active', i===idx));
+  }
+  function scrollToIndex(i){
+    track.scrollTo({left: i*cardWidth(), behavior:'smooth'});
+  }
+  prev.addEventListener('click', ()=> scrollToIndex(Math.max(0, currentIndex()-1)));
+  next.addEventListener('click', ()=> scrollToIndex(Math.min(itemsCount-1, currentIndex()+1)));
+  track.addEventListener('scroll', ()=> { window.requestAnimationFrame(updateDots); });
+
+  // lightbox de vídeo
+  const lb = document.getElementById('lightbox');
+  const lbVideo = document.getElementById('lbVideo');
+  const lbClose = document.getElementById('lbClose');
+
+  function openLightbox(src){
+    lb.removeAttribute('hidden');
+    lbVideo.src = src;
+    lbVideo.play().catch(()=>{});
+  }
+  function closeLightbox(){
+    lbVideo.pause();
+    lbVideo.removeAttribute('src');
+    lb.setAttribute('hidden','');
+  }
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', (e)=>{ if(e.target===lb) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLightbox(); });
+
+  // clique nos cards de vídeo
+  cards.forEach(card=>{
+    if(card.classList.contains('video')){
+      card.style.cursor='pointer';
+      card.addEventListener('click', ()=>{
+        const src = card.getAttribute('data-video');
+        if(src) openLightbox(src);
+      });
+    }
+  });
+
+  // manter dots corretos no resize
+  window.addEventListener('resize', updateDots);
+  updateDots();
+})();
+</script>
+</body>
+</html>
